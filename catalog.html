@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Каталог товаров</title>
+  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
+  <title>Каталог товаров – Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/kr4.css">
@@ -15,72 +16,146 @@
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="site-logo" href="index.html">ShopProject</a>
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="order.html">Заявка</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-          <li><a href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="main section">
-    <h1>Каталог товаров</h1>
+  <main id="main">
 
-    <div class="catalog-layout">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current">Каталог</span>
+    </nav>
+
+    <section class="section">
+      <h1 class="section__title">Каталог товаров</h1>
+      <p>
+        На этой странице представлен учебный каталог товаров.
+        Используйте фильтры, поиск и сортировку для выбора товара.
+      </p>
+    </section>
+
+    <section class="catalog-layout">
+
       <aside class="catalog-filters">
-        <h2>Фильтры</h2>
+        <h2 class="catalog-filters__title">Фильтры</h2>
 
-        <form id="catalog-filters" class="kr4-form">
-          <label for="search">Поиск товара</label>
-          <input type="search" id="search" placeholder="Название товара">
+        <form class="filters-form" id="catalog-filters">
 
-          <label for="category">Категория</label>
-          <select id="category">
-            <option value="all">Все категории</option>
-            <option value="accessories">Аксессуары</option>
-            <option value="clothes">Одежда</option>
-            <option value="training">Тренировки</option>
-          </select>
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Поиск</legend>
 
-          <label for="sort">Сортировка</label>
-          <select id="sort">
-            <option value="default">По умолчанию</option>
-            <option value="asc">Сначала дешёвые</option>
-            <option value="desc">Сначала дорогие</option>
-            <option value="title">По названию</option>
-            <option value="rating">По рейтингу</option>
-          </select>
+            <label class="filters-form__label" for="search">Название товара</label>
+            <input class="filters-form__input" id="search"
+                   type="search" placeholder="Введите название">
+          </fieldset>
 
-          <label>
-            <input type="checkbox" id="available">
-            Только в наличии
-          </label>
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Категория</legend>
 
-          <button type="reset" class="button kr4-button">
-            Сбросить фильтры
+            <label class="filters-form__label">
+              <input type="checkbox" name="category" value="all">
+              Все товары
+            </label>
+
+            <label class="filters-form__label">
+              <input type="checkbox" name="category" value="popular">
+              Популярные
+            </label>
+
+            <label class="filters-form__label">
+              <input type="checkbox" name="category" value="new">
+              Новинки
+            </label>
+
+            <label class="filters-form__label" for="product-category">
+              Тип товара
+            </label>
+
+            <select class="filters-form__input" id="product-category">
+              <option value="all">Все категории</option>
+              <option value="Аксессуары">Аксессуары</option>
+              <option value="Одежда">Одежда</option>
+              <option value="Тренировки">Тренировки</option>
+            </select>
+
+          </fieldset>
+
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Цена</legend>
+
+            <label class="filters-form__label" for="price-from">От</label>
+            <input class="filters-form__input" id="price-from"
+                   type="number" min="0" placeholder="0">
+
+            <label class="filters-form__label" for="price-to">До</label>
+            <input class="filters-form__input" id="price-to"
+                   type="number" min="0" placeholder="5000">
+          </fieldset>
+
+          <fieldset class="filters-form__group">
+            <legend class="filters-form__legend">Сортировка</legend>
+
+            <label class="filters-form__label" for="sort">Порядок товаров</label>
+            <select class="filters-form__input" id="sort">
+              <option value="default">По умолчанию</option>
+              <option value="asc">Сначала дешёвые</option>
+              <option value="desc">Сначала дорогие</option>
+              <option value="title">По названию</option>
+              <option value="rating">По рейтингу</option>
+            </select>
+
+            <label class="filters-form__label">
+              <input type="checkbox" id="available">
+              Только в наличии
+            </label>
+          </fieldset>
+
+          <button class="button button--primary" type="submit">
+            Применить
           </button>
+
+          <button class="button button--secondary" type="reset">
+            Сбросить
+          </button>
+
         </form>
       </aside>
 
       <section class="catalog-products">
+        <h2 class="section__title">Список товаров</h2>
+
         <p id="catalog-status" role="status"></p>
-        <p data-notice role="status"></p>
+
         <div class="products-grid" id="products"></div>
-        <p id="empty-products" hidden>Товары не найдены.</p>
+
+        <p id="empty-products" hidden>
+          Товары не найдены. Измените параметры поиска.
+        </p>
+
+        <noscript>Для работы каталога необходимо включить JavaScript.</noscript>
       </section>
-    </div>
+
+    </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    </div>
+  <a class="scroll-top" href="#" aria-label="Наверх">↑</a>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
+
 </body>
 </html>

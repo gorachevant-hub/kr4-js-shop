@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Карточка товара</title>
+  <meta name="description" content="Карточка товара учебного интернет-магазина">
+  <title>Товар – Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/kr4.css">
@@ -15,89 +16,110 @@
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="site-logo" href="index.html">ShopProject</a>
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="order.html">Заявка</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-          <li><a href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="main section">
-    <h1 id="product-title">Название товара</h1>
+  <main id="main">
 
-    <div class="kr4-product">
-      <img id="product-image" src="images/product-1.jpg" alt="Товар 1">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+      <span class="breadcrumbs__current" id="product-breadcrumb">Товар 1</span>
+    </nav>
 
-      <div>
-        <p id="product-description">Описание товара.</p>
-        <p id="product-price" class="product-card__price"></p>
-        <p id="product-stock"></p>
+    <section class="section product-page">
 
-        <button type="button" id="product-add" class="button kr4-button">
+      <article class="product-card product-card--discount" id="product-details">
+
+        <span class="product-card__badge" id="product-badge">Скидка</span>
+
+        <h1 class="product-card__title" id="product-title">Товар 1</h1>
+
+        <p class="product-card__description" id="product-description">
+          Подробное описание учебного товара. Здесь можно рассказать о его особенностях,
+          материалах и назначении.
+        </p>
+
+        <p class="product-card__price" id="product-price">
+          Цена: 1000 руб.
+        </p>
+
+        <a class="button button--primary product-card__button"
+           id="product-order" href="order.html">
+          Оставить заявку
+        </a>
+
+        <button class="button button--secondary kr4-add"
+                type="button" id="product-add" data-add="1">
           В корзину
         </button>
 
-        <button type="button" id="open-dialog" class="button kr4-button">
-          Быстрый заказ
-        </button>
+      </article>
 
-        <p data-notice role="status"></p>
-      </div>
-    </div>
+      <section class="section">
+        <h2 class="section__title">Характеристики</h2>
 
-    <div class="table-wrapper">
-      <table class="product-table">
-        <caption>Характеристики товара</caption>
-        <thead>
-          <tr>
-            <th scope="col">Параметр</th>
-            <th scope="col">Значение</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Вес</td>
-            <td>1 кг</td>
-          </tr>
-          <tr>
-            <td>Цвет</td>
-            <td>Черный</td>
-          </tr>
-          <tr>
-            <td>Категория</td>
-            <td id="product-category"></td>
-          </tr>
-          <tr>
-            <td>Рейтинг</td>
-            <td id="product-rating"></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+        <div class="table-wrapper">
+          <table class="product-table">
 
-    <dialog id="order-dialog" aria-labelledby="dialog-title">
-      <h2 id="dialog-title">Быстрый заказ</h2>
-      <p id="dialog-product"></p>
-      <a href="order.html" id="dialog-order" class="button kr4-button">
-        Оформить заявку
-      </a>
-      <form method="dialog">
-        <button type="submit" class="button">Закрыть</button>
-      </form>
-    </dialog>
+            <caption>Характеристики товара</caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Параметр</th>
+                <th scope="col">Значение</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Категория</td>
+                <td id="product-category">Учебный товар</td>
+              </tr>
+              <tr>
+                <td>Цена</td>
+                <td id="product-table-price">1000 руб.</td>
+              </tr>
+              <tr>
+                <td>Наличие</td>
+                <td id="product-stock">В наличии</td>
+              </tr>
+              <tr>
+                <td>Гарантия</td>
+                <td>12 месяцев</td>
+              </tr>
+              <tr>
+                <td>Рейтинг</td>
+                <td id="product-rating">4.6</td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+      </section>
+
+    </section>
+
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    </div>
+  <a class="scroll-top" href="#" aria-label="Наверх">↑</a>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
+
 </body>
 </html>

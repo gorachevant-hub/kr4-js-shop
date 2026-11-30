@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Корзина</title>
+  <title>Корзина – Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/kr4.css">
@@ -15,56 +15,85 @@
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
 
   <header class="site-header">
-    <div class="container">
-      <a class="site-logo" href="index.html">ShopProject</a>
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="order.html">Заявка</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-          <li><a href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="main section">
-    <h1>Корзина</h1>
+  <main id="main">
 
-    <div class="kr4-panel">
-      <div id="cart-items"></div>
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current">Корзина</span>
+    </nav>
 
-      <p id="cart-empty">Корзина пуста.</p>
+    <section class="section">
+      <h1 class="section__title">Корзина товаров</h1>
 
-      <form id="promo-form" class="kr4-form">
-        <label for="promo">Промокод</label>
-        <input type="text" id="promo" placeholder="Введите промокод">
-        <button type="submit" class="button kr4-button">Применить</button>
-      </form>
+      <div class="kr4-cart">
 
-      <p id="promo-message" role="status"></p>
+        <div id="cart-items"></div>
 
-      <h2>Итого: <span id="cart-total">0 руб.</span></h2>
+        <p id="cart-empty">Ваша корзина пуста.</p>
 
-      <button type="button" id="clear-cart" class="button kr4-button">
-        Очистить корзину
-      </button>
+        <form id="promo-form" class="kr4-promo">
+          <label class="order-form__label" for="promo">Промокод</label>
 
-      <a href="order.html?cart=1" id="checkout" class="button kr4-button">
-        Оформить заказ
-      </a>
+          <input class="order-form__input"
+                 id="promo" type="text"
+                 placeholder="Введите промокод">
 
-      <a href="catalog.html" class="button">
-        Продолжить покупки
-      </a>
-    </div>
+          <button class="button button--primary" type="submit">
+            Применить
+          </button>
+        </form>
+
+        <p id="promo-message" role="status"></p>
+
+        <p>Стоимость товаров: <span id="cart-subtotal">0 руб.</span></p>
+        <p>Скидка: <span id="cart-discount">0 руб.</span></p>
+
+        <h2>Итого: <span id="cart-total">0 руб.</span></h2>
+
+        <div class="kr4-cart-actions">
+
+          <button class="button button--secondary"
+                  id="clear-cart" type="button">
+            Очистить корзину
+          </button>
+
+          <a class="button button--primary"
+             id="checkout" href="order.html?cart=1">
+            Оформить заказ
+          </a>
+
+          <a class="button button--secondary" href="catalog.html">
+            Продолжить покупки
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    </div>
+  <a class="scroll-top" href="#" aria-label="Наверх">↑</a>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>
+
 </body>
 </html>
