@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/kr4.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-logo" href="index.html">ShopProject</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="order.html">Заявка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="cart.html">Корзина (<span data-cart-count>0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main section">
+    <h1>Корзина</h1>
+
+    <div class="kr4-panel">
+      <div id="cart-items"></div>
+
+      <p id="cart-empty">Корзина пуста.</p>
+
+      <form id="promo-form" class="kr4-form">
+        <label for="promo">Промокод</label>
+        <input type="text" id="promo" placeholder="Введите промокод">
+        <button type="submit" class="button kr4-button">Применить</button>
+      </form>
+
+      <p id="promo-message" role="status"></p>
+
+      <h2>Итого: <span id="cart-total">0 руб.</span></h2>
+
+      <button type="button" id="clear-cart" class="button kr4-button">
+        Очистить корзину
+      </button>
+
+      <a href="order.html?cart=1" id="checkout" class="button kr4-button">
+        Оформить заказ
+      </a>
+
+      <a href="catalog.html" class="button">
+        Продолжить покупки
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+    </div>
+  </footer>
+</body>
+</html>
