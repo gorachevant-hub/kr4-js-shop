@@ -138,3 +138,10 @@
   }
 
 }
+.catalog-products .product-card__image {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 8px;
+}
