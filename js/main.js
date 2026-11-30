@@ -1,5 +1,47 @@
 
 // =====================================
+// ВЫВОД ДАННЫХ В КОНСОЛЬ
+// =====================================
+
+console.log("JavaScript успешно подключён");
+
+console.group("Контрольная работа №4");
+
+console.table(products);
+
+console.log("Количество товаров:", products.length);
+
+console.log(
+  "Средняя стоимость товаров:",
+  formatPrice(averagePrice(products))
+);
+
+console.log(
+  "Товары в наличии:",
+  products.filter(product => product.isAvailable)
+);
+
+console.log(
+  "Количество товаров в наличии:",
+  products.filter(product => product.isAvailable).length
+);
+
+console.log(
+  "Товары со скидкой:",
+  products.filter(product => product.discountPercent > 0)
+);
+
+console.log(
+  "Исходные цены:",
+  products.map(product => ({
+    title: product.title,
+    originalPrice: getOriginalPrice(product)
+  }))
+);
+
+console.groupEnd();
+
+// =====================================
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
 // =====================================
 
@@ -39,8 +81,8 @@ function readStorage(key, fallback) {
 function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    console.warn("Не удалось сохранить данные.");
+  } catch (error) {
+    console.warn("Не удалось сохранить данные:", error);
   }
 }
 
@@ -79,11 +121,13 @@ function initNavigation() {
   }
 
   const count = createElement("span", "", "0");
+
   count.dataset.cartCount = "";
 
   link.append("Корзина (", count, ")");
 
   item.append(link);
+
   navigation.append(item);
 
   updateCartCount();
@@ -131,7 +175,10 @@ function createProductCard(product) {
     );
   }
 
-  const image = createElement("img", "product-card__image");
+  const image = createElement(
+    "img",
+    "product-card__image"
+  );
 
   image.alt = product.title;
   image.width = 640;
@@ -173,7 +220,9 @@ function createProductCard(product) {
   const stock = createElement(
     "p",
     "kr4-stock",
-    product.isAvailable ? "В наличии" : "Нет в наличии"
+    product.isAvailable
+      ? "В наличии"
+      : "Нет в наличии"
   );
 
   const rating = createElement(
@@ -237,7 +286,9 @@ function renderCatalog() {
   result = filterProducts(result, category);
 
   const checked = Array.from(
-    form.querySelectorAll('input[name="category"]:checked')
+    form.querySelectorAll(
+      'input[name="category"]:checked'
+    )
   ).map(input => input.value);
 
   if (checked.length && !checked.includes("all")) {
@@ -260,7 +311,9 @@ function renderCatalog() {
   }
 
   if (available) {
-    result = result.filter(product => product.isAvailable);
+    result = result.filter(product =>
+      product.isAvailable
+    );
   }
 
   result = sortProducts(result, sort);
@@ -275,6 +328,11 @@ function renderCatalog() {
     `Найдено товаров: ${result.length}`;
 
   $("#empty-products").hidden = result.length > 0;
+
+  console.log(
+    "Каталог обновлён. Найдено товаров:",
+    result.length
+  );
 }
 
 function initCatalog() {
@@ -283,10 +341,12 @@ function initCatalog() {
   if (!form) return;
 
   form.addEventListener("input", renderCatalog);
+
   form.addEventListener("change", renderCatalog);
 
   form.addEventListener("submit", event => {
     event.preventDefault();
+
     renderCatalog();
   });
 
@@ -303,7 +363,10 @@ function initCatalog() {
 
 function saveCart() {
   writeStorage(CART_KEY, cart);
+
   updateCartCount();
+
+  console.log("Корзина сохранена:", cart);
 }
 
 function addToCart(id) {
@@ -313,7 +376,9 @@ function addToCart(id) {
     return false;
   }
 
-  const existing = cart.find(item => item.id === id);
+  const existing = cart.find(
+    item => item.id === id
+  );
 
   if (existing) {
     if (existing.quantity >= 99) {
@@ -321,7 +386,6 @@ function addToCart(id) {
     }
 
     existing.quantity += 1;
-
   } else {
     cart.push({
       id: id,
@@ -331,6 +395,8 @@ function addToCart(id) {
 
   saveCart();
 
+  console.log("Добавлен товар:", product.title);
+
   return true;
 }
 
@@ -338,7 +404,10 @@ function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
 
   saveCart();
+
   renderCart();
+
+  console.log("Товар удалён. ID:", id);
 }
 
 function calculateSubtotal() {
@@ -369,7 +438,10 @@ function renderCart() {
   cart.forEach(item => {
     const product = getProduct(item.id);
 
-    const row = createElement("article", "kr4-cart-row");
+    const row = createElement(
+      "article",
+      "kr4-cart-row"
+    );
 
     const title = createElement(
       "strong",
@@ -402,6 +474,7 @@ function renderCart() {
       );
 
       saveCart();
+
       renderCart();
     });
 
@@ -442,6 +515,11 @@ function renderCart() {
   $("#checkout").hidden = cart.length === 0;
 
   $("#clear-cart").disabled = cart.length === 0;
+
+  console.log(
+    "Итоговая стоимость корзины:",
+    formatPrice(calculateTotal())
+  );
 }
 
 function initCart() {
@@ -452,7 +530,10 @@ function initCart() {
       cart = [];
 
       saveCart();
+
       renderCart();
+
+      console.log("Корзина очищена");
     });
   }
 
@@ -464,6 +545,7 @@ function initCart() {
 
     if (promoApplied) {
       input.value = "SWIM10";
+
       message.textContent = "Скидка 10% активна.";
     }
 
@@ -479,6 +561,12 @@ function initCart() {
         ? "Промокод применён. Скидка 10%."
         : "Промокод недействителен.";
 
+      console.log(
+        promoApplied
+          ? "Промокод успешно применён"
+          : "Неверный промокод"
+      );
+
       renderCart();
     });
   }
@@ -486,14 +574,18 @@ function initCart() {
   renderCart();
 }
 
-// Делегирование событий
+// =====================================
+// ДЕЛЕГИРОВАНИЕ СОБЫТИЙ
+// =====================================
 
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-add]");
 
   if (!button || button.disabled) return;
 
-  const added = addToCart(Number(button.dataset.add));
+  const added = addToCart(
+    Number(button.dataset.add)
+  );
 
   button.textContent = added
     ? "Добавлено ✓"
@@ -520,7 +612,9 @@ function initProductPage() {
   const product = getProduct(id);
 
   if (!product) {
-    $("#product-title").textContent = "Товар не найден";
+    $("#product-title").textContent =
+      "Товар не найден";
+
     $("#product-description").textContent =
       "Вернитесь в каталог и выберите товар.";
 
@@ -541,9 +635,11 @@ function initProductPage() {
   document.title =
     product.title + " – Учебный интернет-магазин";
 
-  $("#product-title").textContent = product.title;
+  $("#product-title").textContent =
+    product.title;
 
-  $("#product-breadcrumb").textContent = product.title;
+  $("#product-breadcrumb").textContent =
+    product.title;
 
   if (product.id !== 1) {
     $("#product-description").textContent =
@@ -560,7 +656,9 @@ function initProductPage() {
     product.category;
 
   $("#product-stock").textContent =
-    product.isAvailable ? "В наличии" : "Нет в наличии";
+    product.isAvailable
+      ? "В наличии"
+      : "Нет в наличии";
 
   $("#product-rating").textContent =
     product.rating;
@@ -599,6 +697,8 @@ function initProductPage() {
 
   $("#product-add").disabled =
     !product.isAvailable;
+
+  console.log("Открыта страница товара:", product);
 }
 
 // =====================================
@@ -630,6 +730,11 @@ function initDialog() {
         }
 
         dialog.showModal();
+
+        console.log(
+          "Открыто модальное окно:",
+          selected.value
+        );
       });
     });
 
@@ -638,6 +743,10 @@ function initDialog() {
       dialog.close();
     });
   }
+
+  dialog.addEventListener("close", () => {
+    console.log("Модальное окно закрыто");
+  });
 
   dialog.addEventListener("click", event => {
     if (event.target === dialog) {
@@ -702,7 +811,7 @@ function initOrderPage() {
 }
 
 // =====================================
-// ВАЛИДАЦИЯ
+// ВАЛИДАЦИЯ ФОРМЫ
 // =====================================
 
 function validateField(field) {
@@ -711,23 +820,41 @@ function validateField(field) {
   const value = field.value.trim();
 
   if (field.required) {
-    if (field.type === "checkbox" && !field.checked) {
+    if (
+      field.type === "checkbox" &&
+      !field.checked
+    ) {
       error = "Необходимо дать согласие.";
 
-    } else if (field.type !== "checkbox" && !value) {
+    } else if (
+      field.type !== "checkbox" &&
+      !value
+    ) {
       error = "Заполните обязательное поле.";
     }
   }
 
-  if (!error && field.name === "name" && value.length < 2) {
+  if (
+    !error &&
+    field.name === "name" &&
+    value.length < 2
+  ) {
     error = "Имя должно содержать минимум 2 символа.";
   }
 
-  if (!error && field.type === "email" && field.validity.typeMismatch) {
+  if (
+    !error &&
+    field.type === "email" &&
+    field.validity.typeMismatch
+  ) {
     error = "Введите корректный E-mail.";
   }
 
-  if (!error && field.name === "phone" && value) {
+  if (
+    !error &&
+    field.name === "phone" &&
+    value
+  ) {
     const phonePattern =
       /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
 
@@ -745,11 +872,16 @@ function validateField(field) {
   );
 
   if (!message && field.id) {
-    message = createElement("small", "kr4-error");
+    message = createElement(
+      "small",
+      "kr4-error"
+    );
 
     message.id = field.id + "-error";
 
-    const wrapper = field.closest(".order-form__field");
+    const wrapper = field.closest(
+      ".order-form__field"
+    );
 
     if (wrapper) {
       wrapper.append(message);
@@ -784,7 +916,8 @@ function initValidation() {
       const fields = Array.from(form.elements)
         .filter(field =>
           field.willValidate &&
-          ["INPUT", "SELECT", "TEXTAREA"].includes(field.tagName)
+          ["INPUT", "SELECT", "TEXTAREA"]
+            .includes(field.tagName)
         );
 
       fields.forEach(field => {
@@ -793,13 +926,17 @@ function initValidation() {
         });
 
         field.addEventListener("input", () => {
-          if (field.getAttribute("aria-invalid") === "true") {
+          if (
+            field.getAttribute("aria-invalid") === "true"
+          ) {
             validateField(field);
           }
         });
 
         field.addEventListener("change", () => {
-          if (field.getAttribute("aria-invalid") === "true") {
+          if (
+            field.getAttribute("aria-invalid") === "true"
+          ) {
             validateField(field);
           }
         });
@@ -812,6 +949,11 @@ function initValidation() {
 
         if (results.includes(false)) {
           fields[results.indexOf(false)].focus();
+
+          console.warn(
+            "Форма содержит ошибки валидации"
+          );
+
           return;
         }
 
@@ -828,7 +970,13 @@ function initValidation() {
           status.hidden = false;
         }
 
-        const params = new URLSearchParams(location.search);
+        console.log(
+          "Форма успешно прошла валидацию"
+        );
+
+        const params = new URLSearchParams(
+          location.search
+        );
 
         if (
           form.id === "page-order-form" &&
@@ -836,9 +984,11 @@ function initValidation() {
           cart.length
         ) {
           cart = [];
+
           promoApplied = false;
 
           writeStorage(PROMO_KEY, false);
+
           saveCart();
 
           const summary = $("#order-summary");
@@ -872,40 +1022,50 @@ function initValidation() {
 }
 
 // =====================================
-// ЗАПУСК
+// БЕЗОПАСНЫЙ ЗАПУСК ФУНКЦИЙ
 // =====================================
 
-initNavigation();
-initCatalog();
-initProductPage();
-initOrderPage();
-initDialog();
-initValidation();
-initCart();
+function safeInit(name, callback) {
+  try {
+    callback();
 
-// Демонстрация методов массивов
+    console.log(name + ": выполнено без ошибок");
 
-console.table(products);
+  } catch (error) {
+    console.error(
+      "Ошибка в функции " + name + ":",
+      error
+    );
+  }
+}
 
-console.log(
-  "Средняя стоимость товаров:",
-  formatPrice(averagePrice(products))
-);
+// =====================================
+// ЗАПУСК ПРОЕКТА
+// =====================================
 
-console.log(
-  "Товары в наличии:",
-  products.filter(product => product.isAvailable)
-);
+function initProject() {
+  safeInit("Навигация", initNavigation);
 
-console.log(
-  "Товары со скидкой:",
-  products.filter(product => product.discountPercent > 0)
-);
+  safeInit("Каталог", initCatalog);
 
-console.log(
-  "Исходные цены:",
-  products.map(product => ({
-    title: product.title,
-    originalPrice: getOriginalPrice(product)
-  }))
-);
+  safeInit("Страница товара", initProductPage);
+
+  safeInit("Страница заявки", initOrderPage);
+
+  safeInit("Модальное окно", initDialog);
+
+  safeInit("Валидация", initValidation);
+
+  safeInit("Корзина", initCart);
+
+  console.log("Инициализация ShopProject завершена");
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initProject
+  );
+} else {
+  initProject();
+}
