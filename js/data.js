@@ -2,10 +2,10 @@
 const products = [
   {
     id: 1,
-    title: "Товар 1",
+    title: "Стартовая шапка",
     category: "Аксессуары",
     price: 1000,
-    description: "Краткое описание учебного товара.",
+    description: "Стартовая шапка для соревнований.",
     image: "images/product-1.jpg",
     isAvailable: true,
     isPopular: true,
@@ -15,10 +15,10 @@ const products = [
   },
   {
     id: 2,
-    title: "Товар 2",
+    title: "Гидрошорты стартовые",
     category: "Одежда",
     price: 1500,
-    description: "Краткое описание учебного товара.",
+    description: "Гидрошорты для спринтерских дистанций.",
     image: "images/product-2.jpg",
     isAvailable: true,
     isPopular: true,
@@ -28,10 +28,10 @@ const products = [
   },
   {
     id: 3,
-    title: "Товар 3",
+    title: "Очки плавательные",
     category: "Аксессуары",
     price: 2000,
-    description: "Краткое описание учебного товара.",
+    description: "Очки для тренировок и соревнований.",
     image: "images/product-3.jpg",
     isAvailable: true,
     isPopular: true,
