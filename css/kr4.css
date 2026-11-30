@@ -145,3 +145,61 @@
     background-color: #ffffff;
     border-radius: 8px;
 }
+
+/* Выравнивание страницы товара */
+
+.product-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Карточка товара */
+
+#product-details {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Переключение товаров */
+
+#product-details + .section {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 10px 0;
+}
+
+/* Характеристики */
+
+.product-page .section {
+    margin: 0 auto;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.product-page .product-table {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.product-page .section__title {
+    text-align: center;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 639px) {
+    .product-page {
+        gap: 16px;
+    }
+
+    #product-details + .section a {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+}

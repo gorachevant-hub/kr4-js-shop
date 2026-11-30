@@ -1069,3 +1069,95 @@ if (document.readyState === "loading") {
 } else {
   initProject();
 }
+
+// =====================================
+// ПЕРЕКЛЮЧЕНИЕ ТОВАРОВ
+// =====================================
+
+function initProductSwitcher() {
+  const card = document.querySelector("#product-details");
+
+  if (!card || products.length === 0) return;
+
+  const params = new URLSearchParams(location.search);
+  const id = Number(params.get("id") || 1);
+
+  const index = products.findIndex(
+    product => product.id === id
+  );
+
+  if (index === -1) return;
+
+  const product = products[index];
+
+  // Обновление описания товара
+  document.querySelector("#product-description")
+    .textContent = product.description;
+
+  // Создание блока навигации
+  const navigation = document.createElement("section");
+
+  navigation.className = "section";
+  navigation.style.textAlign = "center";
+
+  // Счётчик товаров
+  const counter = document.createElement("p");
+
+  counter.textContent =
+    `Товар ${index + 1} из ${products.length}`;
+
+  counter.style.fontWeight = "bold";
+  counter.style.marginBottom = "15px";
+
+  // Контейнер кнопок
+  const buttons = document.createElement("div");
+
+  buttons.style.display = "flex";
+  buttons.style.justifyContent = "center";
+  buttons.style.flexWrap = "wrap";
+  buttons.style.gap = "15px";
+
+  // Предыдущий товар
+  const previous = document.createElement("a");
+
+  previous.className = "button button--secondary";
+  previous.textContent = "← Предыдущий товар";
+
+  const previousIndex =
+    (index - 1 + products.length) % products.length;
+
+  previous.href =
+    `product.html?id=${products[previousIndex].id}`;
+
+  // Следующий товар
+  const next = document.createElement("a");
+
+  next.className = "button button--primary";
+  next.textContent = "Следующий товар →";
+
+  const nextIndex =
+    (index + 1) % products.length;
+
+  next.href =
+    `product.html?id=${products[nextIndex].id}`;
+
+  // Добавление элементов на страницу
+  buttons.append(previous, next);
+
+  navigation.append(counter, buttons);
+
+  card.after(navigation);
+
+  console.log(
+    `Просматривается товар ${index + 1} из ${products.length}`
+  );
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initProductSwitcher
+  );
+} else {
+  initProductSwitcher();
+}
